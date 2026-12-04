@@ -1,6 +1,6 @@
 // Comptoir hors ligne : tout est mis en cache à la première ouverture, puis servi sans réseau.
-const CACHE = 'comptoir-mx9ces4k'
-const FICHIERS = ["./","./assets/index-DUJpclet.css","./assets/index-CLvPntuM.js","./manifest.webmanifest","./icones/icone-180.png","./icones/icone-192.png","./icones/icone-512.png","./icones/icone-1024.png"]
+const CACHE = 'comptoir-mx9d9kza'
+const FICHIERS = ["./","./assets/index-7TZQVXHi.css","./assets/index-DstOIGcK.js","./manifest.webmanifest","./icones/icone-180.png","./icones/icone-192.png","./icones/icone-512.png","./icones/icone-1024.png"]
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()))
